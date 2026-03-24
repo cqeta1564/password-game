@@ -29,10 +29,8 @@ export default function PasswordTimeValidator({
 
     const isPending = result.elapsedMs === null;
     const statusLabel = isPending ? "Čeká se" : result.isValid ? "Splněno" : "Příliš rychle";
-    const detail =
-        isPending
-            ? "Začněte psát heslo."
-            : `Čas zadání: ${(result.elapsedMs / 1000).toFixed(1)} s`;
+    const elapsedSeconds = result.elapsedMs === null ? null : (result.elapsedMs / 1000).toFixed(1);
+    const detail = isPending ? "Začněte psát heslo." : `Čas zadání: ${elapsedSeconds} s`;
     const state = isPending ? "neutral" : result.isValid ? "success" : "warning";
 
     return (
